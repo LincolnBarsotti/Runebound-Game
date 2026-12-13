@@ -53,6 +53,10 @@ function evolveSoul(){
   }
   message.value=error||'Alma evoluída. '+nameOf(soul.value.owned[0]!)+' está equipada no primeiro espaço.'
 }
+function discover(id:string){
+  if(!soul.value.seen.includes(id))soul.value.seen.push(id)
+  if(!soul.value.known.includes(id))soul.value.known.push(id)
+}
 function simulateCombat(){
   soul.value.spiritualMP+=victoryMP
   message.value='Combate simulado. +'+victoryMP+' MP espiritual.'
@@ -120,13 +124,18 @@ function hit(damage:number){
 }
 function affectPlayer(amount:number){
   vitality.value=Math.max(0,Math.min(100,vitality.value+amount))
-  if(!vitality.value){defeats.value++;vitality.value=100;message.value='Treino reiniciado. Vitalidade restaurada.';nextEnemy()}
+  if(!vitality.value){defeats.value++;vitality.value=100;message.value='Retorno à vila. Vitalidade restaurada.';nextEnemy()}
 }
 function nextEnemy(){targetLife.value=60;encounterIndex.value++;observed.value=false;victory.value=false}
 </script>
 <template><main class="soul-lab">
-  <header class="topbar"><a class="brand" href="#">Ronebound <span>/ laboratório rúnico</span></a><span>Nível {{ level(soul) }} · {{ soul.points }} pontos de alma</span></header>
-  <div class="workspace">
+  <header class="topbar"><a class="brand" href="#">Runebound <span>/ Vale das Sete Runas</span></a><span>Nível {{ level(soul) }} · {{ soul.points }} pontos de alma</span></header>
+  <section class="overworld" aria-label="Mundo de Runebound">
+    <RuneWorkbench ref="arena" :mana="mana" :vitality="vitality" :equipped="equipped?.id??''" :active="active"
+      :loadout="soul.arsenal.map(s=>s?nameOf(s.id):'Vazio')" :ranks="Object.fromEntries(soul.owned.map(id=>[id,runeLevel(soul,id)]))"
+      @spend="mana-=10" @discover="discover" @reward="soul.points++;soul.spiritualMP+=victoryMP" :technique="shot?.technique" :runes="displayed" :pulse="pulse" :spell="shot && entries.get(shot.id)" :move-type="shot?.move" :strike="shot?.strike" :rank="shot?.rank" :enemy-spell="entries.get(enemyId)" :observation="observation" :engaged="observed && !victory" :defeats="defeats" :controls="controls" @ready="ready=true" @cast="cast()" @shortcut="shortcut" @busy="busy=$event" @hit="hit" @vitality="affectPlayer"/>
+  </section>
+  <div class="workspace" id="laboratorio">
     <section class="panel vessel"><header><h2>Receptáculo da Alma</h2><p>{{ soul.owned.length }} / {{ soul.capacity }} espaços ocupados</p></header>
       <div class="stones"><div v-for="id in soul.owned" :key="id" class="stone" :class="{compatible:recipeMatches.includes(id)}"><SoulGlyph :id="id"/><strong>{{ nameOf(id) }}</strong><small v-if="recipeMatches.includes(id)">Compatível com a receita</small><small>Runa · Nv. {{ runeLevel(soul,id) }}</small><button class="text-btn" :aria-label="'Liberar '+nameOf(id)" @click="remove(id)">Liberar</button></div>
       <div v-for="i in soul.capacity-soul.owned.length" :key="'empty'+i" class="stone empty">Espaço livre</div></div>
@@ -155,7 +164,7 @@ function nextEnemy(){targetLife.value=60;encounterIndex.value++;observed.value=f
     <button class="ghost" :disabled="busy" @click="simulateCombat">Simular combate · +{{ victoryMP }} MP espiritual</button>
   </section>
   <p class="feedback" role="status">{{ message || 'Vença encontros ou simule combate para acumular MP espiritual.' }}</p>
-  <section class="workspace combat"><div class="panel arsenal"><header><h2>Arsenal Rúnico</h2><p>Vitalidade {{ vitality }} / 100 · {{ mana }} / 60 MP de combate · 10 MP por uso. Selecione o espaço e clique na arena para usar.</p></header>
+  <section class="combat" id="arsenal"><div class="panel arsenal"><header><h2>Arsenal Rúnico</h2><p>Vitalidade {{ vitality }} / 100 · {{ mana }} / 60 MP de combate · 10 MP por uso. Selecione o espaço e clique no mundo em modo Combate.</p></header>
     <div v-for="(slot,i) in soul.arsenal" :key="i" class="arm-slot"><label>Espaço {{ i+1 }}<select :value="slot?.id??''" @change="changeElement(i,($event.target as HTMLSelectElement).value)"><option value="">Vazio</option><option v-for="id in soul.owned" :value="id" :key="id">{{ nameOf(id) }}</option></select></label>
     <label>Manifestação<select :value="slot?.move??'projectile'" :disabled="!slot" @change="slot && equipSoul(soul,i,slot.id,($event.target as HTMLSelectElement).value as Move)"><option v-for="p in slot ? powersFor(entries.get(slot.id)!) : []" :value="p.move" :key="p.move">{{ p.label }}</option></select></label><label>Tipo de ataque<select :value="slot?.technique" :disabled="!slot" @change="slot && equipSoul(soul,i,slot.id,slot.move,($event.target as HTMLSelectElement).value as Technique)"><option v-for="mode in slot ? techniquesFor(slot.id,slot.move) : []" :key="mode" :value="mode">{{ techniqueLabels[mode] }}</option></select></label>
     <button v-if="slot && !learned(soul,slot)" class="ghost" @click="train(soul,slot)">Treinar {{ techniqueLabels[slot.technique!] }}</button>
@@ -167,8 +176,7 @@ function nextEnemy(){targetLife.value=60;encounterIndex.value++;observed.value=f
       <p v-if="observed">{{ nameOf(enemyId) }} · {{ victory?'Alvo vencido':'Vida '+targetLife+' / 60 · Medite sobre a magia observada para absorvê-la.' }}</p>
       <button v-if="observed" class="ghost" :disabled="busy||full||soul.owned.includes(enemyId)" @click="meditateTarget">Meditar e absorver · 0 MP</button>
       <button class="ghost" :disabled="busy" @click="nextEnemy">Próximo alvo</button></details></div>
-    <div class="scene-card"><RuneWorkbench ref="arena" :technique="shot?.technique" :runes="displayed" :pulse="pulse" :spell="shot && entries.get(shot.id)" :move-type="shot?.move" :strike="shot?.strike" :rank="shot?.rank" :enemy-spell="entries.get(enemyId)" :observation="observation" :engaged="observed && !victory" :defeats="defeats" :controls="controls" @ready="ready=true" @cast="cast()" @shortcut="shortcut" @busy="busy=$event" @hit="hit" @vitality="affectPlayer"/>
-      <div class="loadout">Espaço {{ active+1 }} · {{ equipped?nameOf(equipped.id)+' / '+techniqueLabels[equipped.technique!]:'Vazio' }}</div></div></section>
+  </section>
   <ArenaBindings v-model="controls"/><SoulBook :soul="soul" @highlight="recipeMatches=$event"/>
 </main></template>
 <style>

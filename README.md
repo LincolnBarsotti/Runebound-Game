@@ -18,6 +18,25 @@ pnpm test
 pnpm build
 ```
 
+## Vale das Sete Runas
+
+O mundo abre em Exploração. Use a configuração de movimento do Arsenal (WASD por padrão) ou clique no chão para andar em linha reta. Se a passagem estiver bloqueada, escolha um ponto intermediário. Shift esquerdo esquiva, Q gira uma obra e o botão Vila leva de volta ao ponto inicial.
+
+- Em **Exploração**, clique em uma árvore, horta ou rocha próxima para coletar recursos. Troque madeira por pedra com Iara em (-1, -1). Visite o altar em (1, -2) para descobrir Vento. Estude a runa no Receptáculo quando houver espaço.
+- Escolha **Aplicar runa** para usar uma das runas da alma no ambiente por 10 MP. Experimente Fogo em uma árvore, Vento na árvore em chamas e Água para apagar o incêndio. Use Luz para recuperar a vegetação queimada. A regeneração natural leva dois minutos após a destruição.
+- Em **Combate**, escolha uma técnica treinada no Arsenal. Mire em um guardião ou objeto. A afinidade entre a primeira fonte da runa e o bloco do personagem aumenta em 25% a potência. O encontro de treino permanece disponível no Arsenal.
+- Em **Construção**, selecione uma obra, gire e clique no solo. A ponte exige água. Alterar a altura exige pedra e afinidade com Terra. Para fundar uma família, erga uma torre, selecione Conquistar território e clique na torre. Construa uma casa na mesma região e escolha Fundar família em Exploração. A fundação custa 3 alimentos.
+
+O gerador determinístico e os componentes estão em `src/domain/world`. Cada chunk ocupa 32 × 32 blocos. A área ativa tem 25 chunks, com instâncias 3D limitadas à vizinhança da câmera. A chave `runebound.world.v1` do armazenamento local guarda alterações, recursos, conquistas, família e diário por origem do navegador. A posição volta à vila ao recarregar. Não há sincronização remota. Os modelos do mundo foram selecionados da pasta fornecida `Runebound_Modelos_LowPoly`.
+
+### Mercado e família
+
+Abra **Mercado e família** ou clique na banca de Iara em (-1, -1). Consulte os estoques de qualquer lugar e aproxime-se da banca para negociar. A cada 60 segundos, os moradores entregam duas unidades de cada recurso acessível. Hortas irrigadas rendem quatro alimentos. A reposição para quando o estoque atinge 24 unidades daquele recurso.
+
+O caminho até o trabalho deve ter no máximo nove passos ortogonais. Portões fechados, fogo, corrupção, desníveis altos sem escada e águas sem ponte podem impedir entregas. Os moradores procuram outra fonte disponível. A produção é renovável e não remove a fonte do mapa.
+
+Depois de fundar uma família, escolha o recurso na aba **Família**. A rota parte do lar e a entrega vai para o depósito doméstico. Aproxime-se da casa e clique em **Retirar no lar**. O jogo calcula os turnos decorridos ao reabrir o mundo a partir do relógio local. O cálculo inclui os prazos de regeneração, extinção de incêndios e degelo.
+
 ## Os quatro sistemas
 
 - **Receptáculo da Alma** guarda uma cópia de cada identidade possuída. O personagem começa com três primordiais e três espaços. A capacidade segue a fórmula 2 × nível + 1.
