@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap');
+
+:root {
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #ece7db;
+  background: #10110f;
+  font-synthesis: none;
+  --line: rgba(236, 231, 219, 0.13);
+  --muted: #9c9b91;
+  --gold: #d9b779;
+  --fire: #ff7043;
+  --water: #55c9ff;
+  --earth: #c6a466;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at 72% 17%, #29271d 0, transparent 33%), #10110f; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+main { width: min(1420px, calc(100% - 48px)); margin: auto; padding-bottom: 56px; }
+
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { color: #fff; text-decoration: none; text-transform: uppercase; font: 600 14px 'Unbounded'; letter-spacing: .08em; }
+.brand span { color: var(--muted); font-family: Manrope; font-weight: 500; }
+.status { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.status i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #80b58a; box-shadow: 0 0 12px #80b58a; margin-right: 8px; }
+
+.hero { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 500px; border-bottom: 1px solid var(--line); }
+.hero-copy { align-self: center; padding: 50px 7vw 50px 0; }
+.eyebrow { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+h1 { margin: 0; color: #f4f0e7; font: 500 clamp(42px, 5vw, 76px)/1.04 'Unbounded'; letter-spacing: -.05em; }
+h1 em { color: var(--gold); font-style: normal; }
+.intro { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.7; margin: 26px 0 32px; }
+.circle-readout { display: flex; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.circle-readout div { flex: 1; background: #151613; padding: 16px; }
+.circle-readout small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+.circle-readout strong { display: block; color: #fff; font: 500 25px 'Unbounded'; margin-top: 6px; }
+.scene-card { position: relative; min-height: 480px; overflow: hidden; border-left: 1px solid var(--line); background: linear-gradient(135deg, rgba(217,183,121,.07), rgba(0,0,0,.18)); }
+.scene-card canvas { width: 100%; height: 100%; min-height: 500px; display: block; }
+.scene-label { position: absolute; right: 20px; bottom: 20px; padding: 10px 13px; background: rgba(16,17,15,.78); border: 1px solid var(--line); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.scene-label span { color: var(--gold); margin-left: 8px; }
+
+.workspace { display: grid; grid-template-columns: 1.08fr .92fr; gap: 24px; padding-top: 24px; }
+.panel { border: 1px solid var(--line); background: rgba(21,22,19,.78); padding: 26px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.panel-heading h2 { font: 500 21px 'Unbounded'; margin: 0; }
+.panel-heading > span { color: var(--muted); font-size: 12px; }
+.rune-list { display: grid; gap: 8px; }
+.rune-card { position: relative; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 13px; border: 1px solid var(--line); background: #191a17; text-align: left; padding: 13px 14px; cursor: pointer; transition: .2s ease; }
+.rune-card:hover { border-color: rgba(217,183,121,.55); transform: translateX(3px); }
+.rune-card.bound { background: #202019; border-color: rgba(217,183,121,.4); }
+.rune-glyph { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid currentColor; transform: rotate(45deg); }
+.rune-glyph::first-letter { transform: rotate(-45deg); }
+.rune-card.fire .rune-glyph { color: var(--fire); }.rune-card.water .rune-glyph { color: var(--water); }.rune-card.earth .rune-glyph { color: var(--earth); }
+.rune-data b, .rune-data small { display: block; }.rune-data small { color: var(--muted); font-size: 11px; margin-top: 3px; text-transform: capitalize; }
+.rune-stats { color: var(--muted); font: 600 10px/1.7 monospace; margin-right: 80px; }
+.bind-state { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); }
+.generator { display: grid; grid-template-columns: 1fr 120px auto; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); align-items: end; }
+label { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+input, select { width: 100%; height: 42px; margin-top: 7px; border: 1px solid var(--line); background: #10110f; color: #fff; padding: 0 11px; outline: none; }
+input:focus, select:focus { border-color: var(--gold); }
+.primary, .ghost { height: 42px; border: 1px solid var(--gold); padding: 0 17px; cursor: pointer; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.primary { background: var(--gold); color: #17140e; }.primary:hover { background: #edce91; }.primary:disabled { opacity: .35; cursor: not-allowed; }
+.ghost { background: transparent; color: var(--gold); }
+.mana-row { margin-bottom: 19px; }
+.mana-row > div:first-child { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 7px; }
+.mana-row span { color: var(--muted); }.mana-row b { font-family: monospace; }
+.meter { height: 5px; background: #090a09; overflow: hidden; }.meter i { display: block; height: 100%; transition: width .35s ease; }.meter .fire { background: var(--fire); }.meter .water { background: var(--water); }.meter .earth { background: var(--earth); }
+.graph-preview { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 23px; }
+.nodes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 18px 0 24px; }
+.nodes i { color: #5e6059; font-style: normal; }.node { border: 1px solid var(--line); background: #10110f; padding: 8px 9px; font: 600 9px monospace; text-transform: uppercase; }.node.fire { border-color: var(--fire); }.node.water { border-color: var(--water); }.node.earth { border-color: var(--earth); }.node.operation, .node.output { color: var(--gold); border-color: rgba(217,183,121,.5); }
+.manifest { width: 100%; }
+.feedback { margin-top: 24px; border-left: 2px solid var(--gold); background: rgba(217,183,121,.07); padding: 15px 18px; color: #c9c7bf; font-size: 13px; }
+.feedback span { color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-right: 15px; }
+
+@media (max-width: 900px) {
+  main { width: min(100% - 28px, 720px); }
+  .hero, .workspace { grid-template-columns: 1fr; }
+  .hero-copy { padding-right: 0; }
+  .scene-card { border: 1px solid var(--line); margin-bottom: 24px; }
+  .generator { grid-template-columns: 1fr 110px; }.generator .primary { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .brand span, .status { display: none; }
+  .hero-copy { padding: 44px 0; }.scene-card, .scene-card canvas { min-height: 380px; }
+  .circle-readout { flex-direction: column; }.circle-readout div { display: flex; justify-content: space-between; align-items: center; }
+  .rune-stats { display: none; }.rune-card { grid-template-columns: 38px 1fr; }.bind-state { display: none; }
+  .panel { padding: 20px; }
+}
+.loadout { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); background: #171916ed; padding: 10px 14px; }
+.loadout small { display: block; margin-top: 5px; color: var(--gold); }
+.control-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 8px }
+.controls-panel summary { cursor: pointer; color: var(--gold) }
+
+.attunements { margin-top: 20px }
+.element-list { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center }
+.element-list span { padding: .45rem .7rem; border: 1px solid var(--line) }
+.discovery-message { color: var(--gold); font-size: .9rem }
+.discovery-message:empty { display: none }
